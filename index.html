@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PiMarket Burundi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f4fa;color:#29213b}
+header{background:#32105d;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#f6bd45}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#371064,#7540a6);color:white}
+.hero h1{font-size:38px;max-width:650px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6;max-width:600px}
+.btn{display:inline-block;background:#f4bd46;color:#32105d;padding:13px 22px;border:0;border-radius:7px;font-weight:bold;text-decoration:none;cursor:pointer}
+section{padding:35px 6%}
+h2{color:#381264}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
+.category,.product{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 12px #0000000c}
+.category{text-align:center;font-weight:bold}
+.category span{display:block;font-size:32px;margin-bottom:10px}
+.product .photo{font-size:45px;text-align:center;padding:15px;background:#f4eff9;border-radius:8px}
+.product h3{font-size:16px}
+.price{color:#6b329d;font-weight:bold}
+.product button{background:#5b278a;color:white;border:0;padding:10px;border-radius:6px;width:100%;cursor:pointer}
+.about{background:white;line-height:1.7}
+footer{background:#291047;color:white;text-align:center;padding:25px}
+select{padding:8px;border-radius:6px}
+@media(max-width:600px){.hero h1{font-size:29px}header{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">π PiMarket <span>Burundi</span></div>
+<nav>
+<a href="#home">Accueil</a>
+<a href="#categories">Catégories</a>
+<a href="#products">Produits</a>
+<a href="#about">À propos</a>
+</nav>
+<select id="language" aria-label="Language">
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+</header>
+
+<div class="hero" id="home">
+<h1 id="welcome">Le commerce prend une nouvelle dimension avec Pi.</h1>
+<p id="intro">Achetez, vendez et découvrez des produits et services au Burundi grâce à une marketplace conçue pour l'écosystème Pi Network.</p>
+<a class="btn" href="#products" id="explore">Découvrir le marché</a>
+</div>
+
+<section id="categories">
+<h2 id="catTitle">Nos catégories</h2>
+<div class="categories">
+<div class="category"><span>🥬</span><span id="c1">Alimentation</span></div>
+<div class="category"><span>📱</span><span id="c2">Électronique</span></div>
+<div class="category"><span>👕</span><span id="c3">Habillement</span></div>
+<div class="category"><span>🌱</span><span id="c4">Agriculture</span></div>
+<div class="category"><span>🏗️</span><span id="c5">Construction</span></div>
+<div class="category"><span>🛠️</span><span id="c6">Services</span></div>
+</div>
+</section>
+
+<section id="products">
+<h2 id="productTitle">Produits à découvrir</h2>
+<div class="products">
+<div class="product"><div class="photo">📱</div><h3 id="p1">Téléphones et accessoires</h3><p class="price">Prix en Pi à définir</p><button onclick="alert('Catalogue bientôt disponible !')">Découvrir</button></div>
+<div class="product"><div class="photo">🌽</div><h3 id="p2">Produits agricoles</h3><p class="price">Prix en Pi à définir</p><button onclick="alert('Catalogue bientôt disponible !')">Découvrir</button></div>
+<div class="product"><div class="photo">👗</div><h3 id="p3">Mode et habillement</h3><p class="price">Prix en Pi à définir</p><button onclick="alert('Catalogue bientôt disponible !')">Découvrir</button></div>
+</div>
+</section>
+
+<section class="about" id="about">
+<h2 id="aboutTitle">À propos de PiMarket Burundi</h2>
+<p id="aboutText">Notre ambition est de faciliter les échanges commerciaux entre acheteurs et vendeurs, en donnant une place réelle à Pi dans l'économie quotidienne.</p>
+</section>
+
+<footer>
+<strong>PiMarket Burundi</strong>
+<p id="footerText">Acheter • Vendre • Échanger en Pi</p>
+<p>© 2026 PiMarket Burundi</p>
+</footer>
+
+<script>
+const translations={
+en:{
+welcome:"Commerce takes a new dimension with Pi.",
+intro:"Buy, sell and discover products and services in Burundi through a marketplace designed for the Pi Network ecosystem.",
+explore:"Explore the market",catTitle:"Our categories",
+c1:"Food",c2:"Electronics",c3:"Clothing",c4:"Agriculture",c5:"Construction",c6:"Services",
+productTitle:"Discover products",p1:"Phones and accessories",p2:"Agricultural products",p3:"Fashion and clothing",
+aboutTitle:"About PiMarket Burundi",
+aboutText:"Our ambition is to facilitate trade between buyers and sellers, giving Pi a real place in everyday commerce.",
+footerText:"Buy • Sell • Exchange with Pi"
+}
+};
+document.getElementById("language").addEventListener("change",function(){
+const lang=translations[this.value];
+const ids=["welcome","intro","explore","catTitle","c1","c2","c3","c4","c5","c6","productTitle","p1","p2","p3","aboutTitle","aboutText","footerText"];
+ids.forEach(id=>document.getElementById(id).textContent=lang?lang[id]:({
+welcome:"Le commerce prend une nouvelle dimension avec Pi.",
+intro:"Achetez, vendez et découvrez des produits et services au Burundi grâce à une marketplace conçue pour l'écosystème Pi Network.",
+explore:"Découvrir le marché",catTitle:"Nos catégories",
+c1:"Alimentation",c2:"Électronique",c3:"Habillement",c4:"Agriculture",c5:"Construction",c6:"Services",
+productTitle:"Produits à découvrir",p1:"Téléphones et accessoires",p2:"Produits agricoles",p3:"Mode et habillement",
+aboutTitle:"À propos de PiMarket Burundi",
+aboutText:"Notre ambition est de faciliter les échanges commerciaux entre acheteurs et vendeurs, en donnant une place réelle à Pi dans l'économie quotidienne.",
+footerText:"Acheter • Vendre • Échanger en Pi"
+})[id]);
+});
+</script>
+</body>
+</html>
